@@ -1,0 +1,125 @@
+# Runtime Smoke Tests
+
+Automax has unit tests, but SSH automation must also be validated against real hosts.
+
+The runtime smoke script is:
+
+```bash
+scripts/ssh-smoke.sh
+```
+
+## Required environment
+
+Minimum non-privileged smoke:
+
+```bash
+export AUTOMAX_SSH_HOST=192.0.2.10
+export AUTOMAX_SSH_USER=deploy
+export AUTOMAX_SSH_KEY_FILE=$HOME/.ssh/id_ed25519
+export AUTOMAX_SSH_HOST_KEY_POLICY=reject
+./scripts/ssh-smoke.sh
+```
+
+Use a disposable VM or lab host. Do not run privileged smoke on production systems.
+
+## What the base smoke should cover
+
+The non-privileged smoke should validate safe primitives:
+
+- `command.remote.run`;
+- filesystem operations in a temporary remote directory;
+- archive creation/extraction under a temporary remote directory, including standalone gzip/bzip2/xz helpers;
+- upload/download/sync transfer operations;
+- check/wait behavior;
+- artifacts capture;
+- timeout handling;
+- state and resume-compatible run layout.
+
+## Optional privileged smoke
+
+Privileged checks should be explicitly enabled.
+
+Package manager smoke:
+
+```bash
+export AUTOMAX_SSH_SMOKE_PKG=1
+./scripts/ssh-smoke.sh
+```
+
+Systemd smoke:
+
+```bash
+export AUTOMAX_SSH_SMOKE_SYSTEMD_SERVICE=ssh
+./scripts/ssh-smoke.sh
+```
+
+User/group smoke:
+
+```bash
+export AUTOMAX_SSH_SMOKE_PRIVILEGED=1
+./scripts/ssh-smoke.sh
+```
+
+Only run these on disposable systems or dedicated test VMs.
+
+## Expected evidence
+
+After a successful smoke, keep a short record:
+
+```text
+Date:
+Commit:
+Host OS:
+Python version:
+Smoke mode: base / package / systemd / privileged
+Result:
+Notes:
+```
+
+## Failure handling
+
+If the smoke fails:
+
+1. keep the run ID;
+2. inspect state with `automax runs show <run-id>`;
+3. inspect artifacts with `automax artifacts list <run-id>`;
+4. retry with `automax resume <run-id> --only-failed` if appropriate;
+5. document the failure in Troubleshooting if it is environment-specific.
+
+
+## Storage and host prerequisite smoke
+
+Run these only on disposable lab hosts or throw-away block devices:
+
+- `storage.block.facts` and `storage.block.identity` on visible test devices;
+- `storage.block.scan` and `storage.block.partition.scan` after presenting or changing lab LUNs;
+- `storage.block.partition.apply`, `storage.block.signatures.wipe` and `storage.fs.create` only against explicitly allocated disposable devices;
+- `device.udev.rule.set`/`device.udev.reload`/`device.udev.trigger` with throw-away rule paths first;
+- `storage.multipath.status` on hosts where multipath is intentionally configured;
+- `network.dns.config`, `os.hosts.entry.add`, `os.time.chrony.servers.set`, `security.pam.limits` and `os.limits.dropin` on lab images before production.
+
+Always capture `automax plan --check`, `automax plan --diff` and `automax commands render` output with the smoke evidence.
+
+## Operations smoke
+
+For operations coverage, capture safe smoke evidence for:
+
+- `os.alternatives.list` and `os.alternatives.get` against a known system alternative such as `editor` or `python`;
+- `security.ssh.keygen` in a temporary directory with disposable key material;
+- `data.transfer.rsync` against a temporary local/remote directory pair;
+- read-only checks such as `database.sqlite.check`, `storage.usage.disk.check`, `storage.usage.inode.check`, `system.process.check` and `system.process.count.check`.
+
+Do not run destructive restore, iptables restore or hardening plugins on production hosts. Use disposable VMs and keep `automax plan --check`, `automax plan --diff` and `automax commands render` output with the smoke evidence.
+
+## Backup completeness smoke
+
+On disposable hosts, capture smoke evidence for:
+
+- `data.backup.file.create` and `data.backup.directory.create` creating artifacts under a temporary backup root;
+- `data.backup.manifest.create` generating an inventory for that backup root;
+- `data.backup.verify` validating checksum sidecars;
+- `data.restore.preview` planning a restore without changing state;
+- `data.restore.apply` and `data.restore.verify` against temporary restore targets only;
+- `data.backup.prune` and `data.backup.rotate` only with `confirm: true` and throw-away artifacts.
+
+Keep `automax plan --check`, `automax plan --diff` and `automax commands render` output with the smoke evidence.
