@@ -77,32 +77,30 @@ rewrites, service-scoped changes only, backups by default for mutating plugins,
 manual commands that show exact line changes, and read-only validation before
 login-affecting changes.
 
-## Containers
+## Runtime evidence packs
 
-Possible plugin families:
+Useful next work is not another broad plugin namespace, but repeatable evidence
+packs for real hosts. Candidate packs:
 
-```text
-container.pull
-container.run
-container.stop
-container.exec
-compose.up
-compose.down
-```
+- account access and sudo;
+- package managers;
+- systemd and services;
+- firewall and network checks;
+- storage and filesystem safeguards;
+- database optional-driver smoke;
+- backup and restore lifecycle.
 
-## Kubernetes and Helm
+Each pack should include the job, inventory shape, command line, run summary and
+selected artifacts so release claims can be verified outside unit tests.
 
-Possible plugin families:
+## Documentation and release consistency
 
-```text
-k8s.apply
-k8s.delete
-k8s.rollout_status
-helm.upgrade
-helm.rollback
-```
+Candidate checks:
 
-These should be evaluated only after the SSH/runtime core is stable in real workflows.
+- generated plugin reference is fresh against runtime metadata;
+- plugin index and runbook index match files and registry data;
+- package smoke builds sdist/wheel, runs `twine check` and validates an installed wheel;
+- capability requirements are documented per plugin family and OS family.
 
 ## Central state backend
 

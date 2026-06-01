@@ -86,7 +86,7 @@ For each tagged release:
 - add `CHANGELOG.md`;
 - define version bump policy;
 - define release checklist;
-- verify wheel install smoke;
+- keep package smoke validation green for sdist and wheel artifacts;
 - decide PyPI publishing timing.
 
 ## Ideas under evaluation
@@ -155,12 +155,12 @@ while keeping backend-specific plugin families separate:
 - transfer and firewall lifecycle safeguards for checksums, backups, ordered
   firewall insertion, persistent nftables files and secret-safe SSH keygen.
 
-Backlog for later releases:
+Near-term work should focus on evidence and release consistency:
 
-- systemd drop-ins, sockets, paths, journal config and unit verification;
-- log/journal assertion helpers;
-- package install options such as version, enablerepo/disablerepo,
-  no_recommends and lock_after_install.
+- keep generated plugin documentation and the runbook index synchronized with the runtime registry;
+- keep package smoke validation green for sdist and wheel artifacts;
+- collect repeatable runtime evidence packs for selected plugin families on disposable hosts;
+- document capability coverage for controller-side and target-side tools.
 
 PAM hardening is covered by explicit service-scoped plugins:
 `security.pam.access`, `security.pam.faillock`, `security.pam.pwhistory`,
