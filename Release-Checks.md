@@ -52,3 +52,5 @@ Capability documentation is validated with `scripts/check-capability-docs.sh`.
 External plugin index policy is checked with `scripts/check-plugin-index-policy.sh`.
 
 Release readiness summaries are generated with `scripts/release-readiness-report.sh`.
+
+Public documentation freeze is checked with `scripts/public-docs-freeze-check.sh`.

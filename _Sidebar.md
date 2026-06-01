@@ -15,6 +15,7 @@
 - [Sample External Plugin](Sample-External-Plugin)
 - [Release Checks](Release-Checks)
 - [Release Readiness Report](Release-Readiness-Report)
+- [Public Documentation Freeze](Public-Documentation-Freeze)
 - [Package Release Smoke](Package-Release-Smoke)
 - [Example Index Checks](Example-Index-Checks)
 - [Capability Requirements](Capability-Requirements)
