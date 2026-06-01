@@ -8,7 +8,6 @@ Potential future controls:
 
 - reusable named error policies;
 - policy files for production safety gates;
-- approval gates for high-risk operations;
 - danger/risk summaries in `automax explain` and `automax plan`.
 
 ## Deploy plugins

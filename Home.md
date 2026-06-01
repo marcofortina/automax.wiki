@@ -42,6 +42,7 @@ Automax provides:
 - runtime validation packs through `scripts/runtime-validation-packs.sh`;
 - runtime evidence index and retention through `scripts/runtime-evidence-index.sh`;
 - policy/risk preflight for committed examples and operator YAML review;
+- approval gates with secret-free JSON approval files;
 - release readiness checks through `scripts/release-check.sh`;
 - masked pre-run operator review packs with `automax review`;
 - job-scoped operator inspection commands: `automax inventory show`, `automax secrets check`, `automax vars render`, `automax plan --check`, `automax plan --diff`;

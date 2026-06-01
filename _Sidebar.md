@@ -8,6 +8,7 @@
 - [Runtime Validation Packs](Runtime-Validation-Packs)
 - [Runtime Evidence Index](Runtime-Evidence-Index)
 - [Policy/Risk Preflight](Policy-Risk-Preflight)
+- [Approval Gates](Approval-Gates)
 - [Release Checks](Release-Checks)
 - [Linux Operations](Linux-Operations)
 - [Container and Orchestration](Container-Orchestration)

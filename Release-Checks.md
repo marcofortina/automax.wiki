@@ -23,6 +23,7 @@ Keep the release record with:
 - runtime evidence from disposable hosts when runtime behavior changed;
 - `dist/runtime-evidence-index.json` generated with checksum verification;
 - runtime validation pack output from `scripts/runtime-validation-packs.sh`;
+- approval gate files for executions that require sign-off;
 - `automax plugins coverage --strict` output for builtin and release-loaded plugins.
 
 Tag only after the release check is green and `CHANGELOG.md` contains the released version.

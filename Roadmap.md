@@ -54,6 +54,7 @@ Automax provides the following core capabilities:
 - Extended SSH smoke script for real host validation.
 - Runtime evidence suite that runs the SSH smoke and exports Markdown, JSON, ZIP bundle and checksums.
 - Policy/risk preflight for committed examples and operator YAML review.
+- Approval gates with secret-free JSON approval files for reviewed plans.
 - Runtime validation packs for package-only, Debian-like, Red Hat-like and privileged disposable VM validation.
 - Release readiness check for changelog coverage, generated plugin docs, runbook indexes, strict plugin coverage, tests, docs and package smoke.
 
@@ -106,7 +107,16 @@ Use controlled management for externally maintained plugins:
 
 For shared plugin repositories, publish verified ZIP packages with clear retention and signing policies.
 
-### 5. CLI operator ergonomics
+### 5. Approval-gated execution
+
+Use approval files when an environment requires explicit sign-off before execution:
+
+- create approval files from secret-free review surfaces;
+- verify approval files before execution with `automax run --approval`;
+- keep approval files with the change or release record;
+- use expiry timestamps for bounded maintenance windows.
+
+### 6. CLI operator ergonomics
 
 Improve day-to-day operator UX based on real runs:
 
@@ -117,7 +127,7 @@ Improve day-to-day operator UX based on real runs:
 - continue expanding deterministic manual command renderers plugin-family by plugin-family;
 - add examples for common failure, warning and retry flows.
 
-### 6. Release checks
+### 7. Release checks
 
 For each tagged release:
 
