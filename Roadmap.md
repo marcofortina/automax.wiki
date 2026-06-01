@@ -62,6 +62,8 @@ Automax provides the following core capabilities:
 
 ## Near-term priorities
 
+Package release smoke is part of the release gate for stable tags.
+
 ### 1. Real runtime validation
 
 Validate Automax against real systems with named runtime validation packs, not only unit tests:

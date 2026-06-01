@@ -68,3 +68,5 @@ Automax provides:
 Do not duplicate the full user manual here. If content belongs to stable documentation, add or update it in `docs/` and publish it through GitHub Pages.
 
 The wiki should capture why decisions were made, how runtime validation is performed, what remains planned, and how to troubleshoot real environments.
+
+- Package release smoke validates sdist/wheel artifacts from an installed wheel.
