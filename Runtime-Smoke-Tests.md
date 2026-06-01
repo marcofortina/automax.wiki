@@ -70,6 +70,8 @@ bundle with the release or validation notes:
 
 ```bash
 automax review --job job.yaml --inventory inventory.yaml --output review.md
+automax plugins coverage --format=markdown --output plugin-coverage.md
+automax plugins coverage --strict
 automax runs export <run-id> --output evidence.md
 automax runs export <run-id> --format json --output evidence.json
 automax runs bundle <run-id> --output automax-evidence.zip
@@ -109,7 +111,7 @@ Run these only on disposable lab hosts or throw-away block devices:
 - `storage.multipath.status` on hosts where multipath is intentionally configured;
 - `network.dns.config`, `os.hosts.entry.add`, `os.time.chrony.servers.set`, `security.pam.limits` and `os.limits.dropin` on lab images before production.
 
-Always capture `automax review`, `automax plan --check`, `automax plan --diff`, `automax commands render` and the exported run evidence with the smoke record.
+Always capture `automax review`, `automax plugins coverage --strict`, `automax plan --check`, `automax plan --diff`, `automax commands render` and the exported run evidence with the smoke record.
 
 ## Operations smoke
 

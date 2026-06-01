@@ -43,8 +43,9 @@ Automax provides:
 - safe SSH host-key collection with `automax ssh known-hosts scan`;
 - manual recovery command rendering with `automax commands render`;
 - plugin registry with canonical plugin names;
-- `automax plugins list` and `automax plugins describe`;
+- `automax plugins list`, `automax plugins describe`, `automax plugins coverage` and `automax plugins audit`;
 - generated plugin reference from metadata;
+- plugin coverage matrix and strict quality gates for metadata, previews and dry-run behavior;
 - GitHub Actions CI and GitHub Pages publishing;
 - CodeQL security scanning;
 - dynamic inventory providers: `file`, `command`, `http`;

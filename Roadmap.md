@@ -44,6 +44,7 @@ Automax provides the following core capabilities:
 - Canonical plugin registry.
 - Structured plugin metadata.
 - Generated plugin reference.
+- Plugin coverage matrix with strict quality gates for metadata, manual preview, diff preview and dry-run behavior.
 - Documentation site built with MkDocs Material.
 - GitHub Actions CI and GitHub Pages workflow.
 - CodeQL security scanning workflow.
@@ -89,6 +90,7 @@ For each tagged release:
 - define version bump policy;
 - define release checklist;
 - keep package smoke validation green for sdist and wheel artifacts;
+- keep `automax plugins coverage --strict` green for builtin and release-loaded plugins;
 - decide PyPI publishing timing.
 
 ## Ideas under evaluation

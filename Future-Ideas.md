@@ -99,6 +99,7 @@ Candidate checks:
 - generated plugin reference is fresh against runtime metadata;
 - plugin index and runbook index match files and registry data;
 - package smoke builds sdist/wheel, runs `twine check` and validates an installed wheel;
+- plugin coverage matrix remains green with `automax plugins coverage --strict`;
 - capability requirements are documented per plugin family and OS family.
 
 ## Central state backend
