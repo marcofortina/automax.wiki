@@ -74,3 +74,5 @@ The wiki should capture why decisions were made, how runtime validation is perfo
 - Example index checks keep runbooks, runtime packs and documentation navigation aligned.
 
 - Capability requirements document target-side and controller-side tool expectations.
+
+- A sample external plugin collection validates the SDK packaging flow.

@@ -12,6 +12,7 @@
 - [Approval Gates](Approval-Gates)
 - [External Plugin Index](External-Plugin-Index)
 - [External Plugin Signing Policy](External-Plugin-Signing-Policy)
+- [Sample External Plugin](Sample-External-Plugin)
 - [Release Checks](Release-Checks)
 - [Package Release Smoke](Package-Release-Smoke)
 - [Example Index Checks](Example-Index-Checks)
