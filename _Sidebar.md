@@ -7,6 +7,7 @@
 - [Runtime Smoke Tests](Runtime-Smoke-Tests)
 - [Release Checks](Release-Checks)
 - [Linux Operations](Linux-Operations)
+- [Container and Orchestration](Container-Orchestration)
 - [Database Smoke Tests](Database-Smoke-Tests)
 - [Security Notes](Security-Notes)
 - [Known Limitations](Known-Limitations)

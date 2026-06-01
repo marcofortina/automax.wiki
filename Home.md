@@ -54,6 +54,7 @@ Automax provides:
 - dynamic inventory providers: `file`, `command`, `http`;
 - secret providers: `env`, `file`, `command`, `vault`, `aws_secrets_manager`, `azure_key_vault`, `gcp_secret_manager`, `onepassword`;
 - Linux operations plugins for storage, LVM, network runtime changes, runtime checks, PKI, package pinning, mounts, logs, account access, firewall, kernel tuning, package repositories, SELinux/AppArmor, cron and facts gathering;
+- container and orchestration plugins for Docker, Podman, Kubernetes and Helm workflows;
 - archive helpers for tar/zip plus standalone gzip, bzip2 and xz compression;
 - controller-side SMTP notifications through `notify.mail.send`.
 

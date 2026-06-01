@@ -40,6 +40,8 @@ Automax provides the following core capabilities:
   - `system.host.*`, `system.service.*`, `system.systemd.*`, `system.kernel.*`, `system.process.*`, `system.cron.*`, `system.journal.*`, `system.log.*`
   - `device.udev.*`
   - `notify.mail.send`
+  - `container.image.*`, `container.container.*`, `container.compose.*`
+  - `kubernetes.*`, `helm.*`
   - account access helpers: `security.ssh.authorized_key.add/check/remove`, `security.sudo.dropin`, `identity.user.password.set/expire`, `identity.user.lock`, `identity.user.unlock`
 - Canonical plugin registry.
 - Structured plugin metadata.
@@ -74,7 +76,16 @@ SQLite is mandatory and local. Additional database checks should be optional:
 - MySQL/MariaDB smoke using DSN from environment;
 - Oracle smoke documented as manual/optional because drivers and infrastructure are heavier.
 
-### 3. External plugin management
+### 3. Container and orchestration operations
+
+Use Docker/Podman plugins for target-side container tasks and Kubernetes/Helm plugins for controller-side orchestration tasks:
+
+- keep Docker and Podman selection explicit with the `backend` parameter;
+- run Kubernetes and Helm commands from the controller with explicit kubeconfig/context values;
+- keep destructive operations guarded with `confirm: true`;
+- prefer checked values files over inline secret values for chart operations.
+
+### 4. External plugin management
 
 Use controlled management for externally maintained plugins:
 
@@ -90,7 +101,7 @@ Use controlled management for externally maintained plugins:
 
 For shared plugin repositories, publish verified ZIP packages with clear retention and signing policies.
 
-### 4. CLI operator ergonomics
+### 5. CLI operator ergonomics
 
 Improve day-to-day operator UX based on real runs:
 
@@ -101,7 +112,7 @@ Improve day-to-day operator UX based on real runs:
 - continue expanding deterministic manual command renderers plugin-family by plugin-family;
 - add examples for common failure, warning and retry flows.
 
-### 5. Release checks
+### 6. Release checks
 
 For each tagged release:
 
@@ -118,8 +129,6 @@ For each tagged release:
 These items are valid directions, but they need real workflows before being designed as public interfaces:
 
 - deploy release/rollback plugins;
-- Docker/Podman plugins;
-- Kubernetes/Helm plugins;
 - advanced inventory group hierarchy;
 - native cloud inventory providers;
 - centralized state backend.
@@ -142,8 +151,7 @@ Implemented plugin families cover cross-distro package pinning, platform/backend
 Automax includes separate plugins for database health checks,
 rsync transfers, operational backup/restore, advanced filesystem gates, process
 assertions, iptables, user/session hardening, certificate operations,
-alternatives discovery and SSH key generation. Kubernetes and container scope
-remain outside the current product boundary until explicitly scheduled.
+alternatives discovery, SSH key generation, container operations and controller-side orchestration commands.
 
 ## Readback and security operation coverage
 
