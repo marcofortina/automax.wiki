@@ -32,3 +32,13 @@ Tag only after the release check is green and `CHANGELOG.md` contains the releas
 ## Policy/risk preflight
 
 The release check runs `scripts/policy-risk-preflight.sh --path examples --fail-on high` so committed example YAML does not carry unaccepted high-risk patterns.
+
+## Database smoke
+
+Release checks run local SQLite database smoke with:
+
+```bash
+scripts/database-smoke.sh --engine sqlite
+```
+
+External database smoke evidence can be attached when database behavior changes.

@@ -65,3 +65,7 @@ AUTOMAX_RUNTIME_EVIDENCE_RETAIN=10 scripts/runtime-validation-packs.sh --pack pa
 ```
 
 Use `scripts/runtime-evidence-index.sh --verify` to rebuild the index and validate existing checksums without running a new pack.
+
+## Database smoke step
+
+Runtime validation packs include `database-smoke`. SQLite runs locally; PostgreSQL, MySQL/MariaDB and Oracle are skipped unless their environment variables are configured.

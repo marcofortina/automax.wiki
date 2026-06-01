@@ -57,6 +57,7 @@ Automax provides the following core capabilities:
 - Append-only JSONL run event stream with `automax runs events`.
 - Approval gates with secret-free JSON approval files for reviewed plans.
 - Runtime validation packs for package-only, Debian-like, Red Hat-like and privileged disposable VM validation.
+- Database smoke checks for SQLite and optional PostgreSQL, MySQL/MariaDB and Oracle targets.
 - Release readiness check for changelog coverage, generated plugin docs, runbook indexes, strict plugin coverage, tests, docs and package smoke.
 
 ## Near-term priorities
@@ -75,13 +76,9 @@ Validate Automax against real systems with named runtime validation packs, not o
 - transfer/artifacts smoke;
 - resume smoke after intentional failure.
 
-### 2. Database smoke expansion
+### 2. Database smoke evidence
 
-SQLite is mandatory and local. Additional database checks should be optional:
-
-- PostgreSQL smoke using DSN from environment;
-- MySQL/MariaDB smoke using DSN from environment;
-- Oracle smoke documented as manual/optional because drivers and infrastructure are heavier.
+Use `scripts/database-smoke.sh` for local SQLite smoke and optional external database health checks. Keep external database smoke opt-in through environment variables because PostgreSQL, MySQL/MariaDB and Oracle require real services and optional drivers.
 
 ### 3. Container and orchestration operations
 

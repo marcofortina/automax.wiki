@@ -1,25 +1,33 @@
 # Database Smoke Tests
 
-Automax database plugins are modular. SQLite is built in; PostgreSQL, MySQL/MariaDB and Oracle use optional drivers.
+Automax database smoke checks are controller-side and use the same database health plugins exposed in normal jobs.
+
+## Script
+
+```bash
+scripts/database-smoke.sh --list
+scripts/database-smoke.sh --engine sqlite
+scripts/database-smoke.sh --engine all
+```
+
+The default output directory is:
+
+```text
+dist/database-smoke/
+```
+
+Each run writes `summary.txt`, `summary.json` and one log per selected engine.
 
 ## SQLite
 
-SQLite is mandatory and should be covered in normal tests because it requires no external service.
+SQLite is mandatory and local. It requires no external service and runs in release checks and runtime validation packs.
 
-Expected plugin:
+Expected plugins:
 
 ```text
+database.sqlite.check
 database.sqlite.query
 ```
-
-Validation areas:
-
-- DDL;
-- DML;
-- SELECT;
-- explicit transaction behavior;
-- rollback on failure;
-- output modes: `rows`, `scalar`, `json`, `none`.
 
 ## PostgreSQL
 
@@ -29,15 +37,16 @@ Optional driver:
 python -m pip install -e '.[postgres]'
 ```
 
-Recommended environment variables:
+Recommended environment variable:
 
 ```bash
 export AUTOMAX_POSTGRES_DSN='postgresql://automax:automax@127.0.0.1:5432/automax'
 ```
 
-Expected plugin:
+Expected plugins:
 
 ```text
+database.postgres.check
 database.postgres.query
 ```
 
@@ -59,9 +68,10 @@ export AUTOMAX_MYSQL_PASSWORD=automax
 export AUTOMAX_MYSQL_DATABASE=automax
 ```
 
-Expected plugin:
+Expected plugins:
 
 ```text
+database.mysql.check
 database.mysql.query
 ```
 
@@ -73,33 +83,27 @@ Optional driver:
 python -m pip install -e '.[oracle]'
 ```
 
-Oracle smoke is manual by default because it normally requires heavier infrastructure and driver/client setup.
+Oracle smoke remains optional because it normally requires heavier infrastructure and driver/client setup.
 
-Expected plugin:
+Recommended environment variables:
+
+```bash
+export AUTOMAX_ORACLE_DSN='db01.example.com/FREEPDB1'
+export AUTOMAX_ORACLE_USER=automax
+export AUTOMAX_ORACLE_PASSWORD=automax
+```
+
+Expected plugins:
 
 ```text
+database.oracle.check
 database.oracle.query
 ```
 
-## Transaction policy
+## Runtime validation
 
-Database plugins should default to explicit transactional behavior:
-
-- no implicit autocommit;
-- commit on successful execution when requested;
-- rollback on failure;
-- output captured according to requested mode.
+Runtime validation packs include a `database-smoke` step. Optional engines are skipped unless their environment variables are configured.
 
 ## Security expectations
 
-Credentials should be provided through configured secret providers, not hardcoded into job YAML.
-
-Example intent:
-
-```yaml
-with:
-  connection:
-    dsn: "{{ secrets.database_dsn }}"
-  query: "select 1"
-  output: scalar
-```
+Credentials should be provided through environment variables or configured secret providers, not hardcoded into job YAML.
