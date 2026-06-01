@@ -14,6 +14,7 @@
 - [External Plugin Signing Policy](External-Plugin-Signing-Policy)
 - [Sample External Plugin](Sample-External-Plugin)
 - [Release Checks](Release-Checks)
+- [Release Readiness Report](Release-Readiness-Report)
 - [Package Release Smoke](Package-Release-Smoke)
 - [Example Index Checks](Example-Index-Checks)
 - [Capability Requirements](Capability-Requirements)
