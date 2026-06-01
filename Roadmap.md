@@ -53,6 +53,7 @@ Automax provides the following core capabilities:
 - CodeQL security scanning workflow.
 - Extended SSH smoke script for real host validation.
 - Runtime evidence suite that runs the SSH smoke and exports Markdown, JSON, ZIP bundle and checksums.
+- Policy/risk preflight for committed examples and operator YAML review.
 - Runtime validation packs for package-only, Debian-like, Red Hat-like and privileged disposable VM validation.
 - Release readiness check for changelog coverage, generated plugin docs, runbook indexes, strict plugin coverage, tests, docs and package smoke.
 

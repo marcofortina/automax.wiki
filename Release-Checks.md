@@ -26,3 +26,7 @@ Keep the release record with:
 - `automax plugins coverage --strict` output for builtin and release-loaded plugins.
 
 Tag only after the release check is green and `CHANGELOG.md` contains the released version.
+
+## Policy/risk preflight
+
+The release check runs `scripts/policy-risk-preflight.sh --path examples --fail-on high` so committed example YAML does not carry unaccepted high-risk patterns.

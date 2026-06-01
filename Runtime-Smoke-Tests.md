@@ -167,3 +167,7 @@ scripts/runtime-evidence-index.sh --verify
 ```
 
 Use `AUTOMAX_RUNTIME_EVIDENCE_RETAIN` to keep local evidence storage bounded.
+
+## Policy/risk preflight
+
+Run `scripts/policy-risk-preflight.sh` before runtime validation packs when changing job YAML, secrets examples or container/orchestration samples.
