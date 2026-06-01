@@ -64,9 +64,12 @@ Only run these on disposable systems or dedicated test VMs.
 
 ## Expected evidence
 
-After a successful smoke, export the stored run evidence and keep the bundle with the release or validation notes:
+Before the smoke run, generate a masked review pack for the selected job and
+inventory. After a successful smoke, export the stored run evidence and keep the
+bundle with the release or validation notes:
 
 ```bash
+automax review --job job.yaml --inventory inventory.yaml --output review.md
 automax runs export <run-id> --output evidence.md
 automax runs export <run-id> --format json --output evidence.json
 automax runs bundle <run-id> --output automax-evidence.zip
@@ -106,7 +109,7 @@ Run these only on disposable lab hosts or throw-away block devices:
 - `storage.multipath.status` on hosts where multipath is intentionally configured;
 - `network.dns.config`, `os.hosts.entry.add`, `os.time.chrony.servers.set`, `security.pam.limits` and `os.limits.dropin` on lab images before production.
 
-Always capture `automax plan --check`, `automax plan --diff`, `automax commands render` and the exported run evidence with the smoke record.
+Always capture `automax review`, `automax plan --check`, `automax plan --diff`, `automax commands render` and the exported run evidence with the smoke record.
 
 ## Operations smoke
 
@@ -117,7 +120,7 @@ For operations coverage, capture safe smoke evidence for:
 - `data.transfer.rsync` against a temporary local/remote directory pair;
 - read-only checks such as `database.sqlite.check`, `storage.usage.disk.check`, `storage.usage.inode.check`, `system.process.check` and `system.process.count.check`.
 
-Do not run destructive restore, iptables restore or hardening plugins on production hosts. Use disposable VMs and keep `automax plan --check`, `automax plan --diff`, `automax commands render` and the exported run evidence with the smoke record.
+Do not run destructive restore, iptables restore or hardening plugins on production hosts. Use disposable VMs and keep `automax review`, `automax plan --check`, `automax plan --diff`, `automax commands render` and the exported run evidence with the smoke record.
 
 ## Backup completeness smoke
 
@@ -130,4 +133,4 @@ On disposable hosts, capture smoke evidence for:
 - `data.restore.apply` and `data.restore.verify` against temporary restore targets only;
 - `data.backup.prune` and `data.backup.rotate` only with `confirm: true` and throw-away artifacts.
 
-Keep `automax plan --check`, `automax plan --diff`, `automax commands render` and the exported run evidence with the smoke record.
+Keep `automax review`, `automax plan --check`, `automax plan --diff`, `automax commands render` and the exported run evidence with the smoke record.

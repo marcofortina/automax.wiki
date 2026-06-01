@@ -20,6 +20,7 @@ Automax provides the following core capabilities:
 - Secret masking in state, command output and artifacts.
 - Artifact capture, inspection and portable run evidence export commands.
 - `automax runs show`, `automax runs export` and `automax runs bundle` for operator-oriented run summaries and portable evidence.
+- Masked pre-run operator review packs with `automax review`, combining strict validation, selected targets, secret status, rendered vars, capability requirements, check preview, diff/manual preview coverage and operator commands.
 - Job-scoped preflight inspection: `automax inventory show`, `automax secrets check` and `automax vars render`.
 - Safe SSH known_hosts scanning with explicit fingerprint verification.
 - Job-scoped check and diff previews: `automax plan --check` and `automax plan --diff`, with all selected substeps represented.
@@ -73,6 +74,7 @@ SQLite is mandatory and local. Additional database checks should be optional:
 
 Improve day-to-day operator UX based on real runs:
 
+- keep `automax review` useful as the single pre-run attachment for change records and handovers;
 - keep `automax runs show` compact and useful;
 - refine run summaries from runtime feedback;
 - improve error messages for invalid YAML, missing inventory targets and missing secrets;
