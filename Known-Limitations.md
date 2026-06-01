@@ -4,7 +4,7 @@ This page documents product boundaries and operational constraints.
 
 ## Secret providers
 
-Supported providers are `env`, `file` and `command`. Vault, AWS Secrets Manager, Azure Key Vault, GCP Secret Manager and 1Password are tracked separately as provider integrations.
+Supported providers are `env`, `file`, `command`, `vault`, `aws_secrets_manager`, `azure_key_vault`, `gcp_secret_manager` and `onepassword`. Provider CLIs must be installed and authenticated on the controller before Automax resolves secrets.
 
 ## Deploy plugins
 

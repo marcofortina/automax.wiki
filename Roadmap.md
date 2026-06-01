@@ -9,7 +9,7 @@ Automax provides the following core capabilities:
 - YAML-driven job execution.
 - External job, inventory, variable and secret files.
 - Dynamic inventory providers: `file`, `command`, `http`.
-- Secret providers: `env`, `file`, `command`.
+- Secret providers: `env`, `file`, `command`, `vault`, `aws_secrets_manager`, `azure_key_vault`, `gcp_secret_manager`, `onepassword`.
 - Task / step / substep execution model.
 - One SSH connection per step.
 - Local SQLite run state below `.automax/runs/`.
@@ -117,12 +117,6 @@ For each tagged release:
 
 These items are valid directions, but they need real workflows before being designed as public interfaces:
 
-- native secret providers beyond `env`, `file` and `command`:
-  - Vault;
-  - AWS Secrets Manager;
-  - Azure Key Vault;
-  - GCP Secret Manager;
-  - 1Password.
 - deploy release/rollback plugins;
 - Docker/Podman plugins;
 - Kubernetes/Helm plugins;
@@ -138,7 +132,6 @@ The 0.1.0 product boundary is intentional:
 - explicit canonical plugin names only;
 - no implicit plugin aliases;
 - no hardcoded job locations inside the source tree;
-- secret providers are limited to `env`, `file` and `command` until native providers are justified by real workflows.
 
 ## Enterprise Linux operation plugins
 

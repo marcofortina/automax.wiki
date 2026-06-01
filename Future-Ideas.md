@@ -11,19 +11,6 @@ Potential future controls:
 - approval gates for high-risk operations;
 - danger/risk summaries in `automax explain` and `automax plan`.
 
-## Additional secret providers
-
-The generic `command` provider covers many integrations through external CLIs. Native providers can still be added later when they provide clear operational value:
-
-- HashiCorp Vault;
-- AWS Secrets Manager;
-- Azure Key Vault;
-- Google Secret Manager;
-- Custodia;
-- 1Password.
-
-Native integrations should remain secret providers, not ordinary execution plugins.
-
 ## Deploy plugins
 
 Possible deploy family:

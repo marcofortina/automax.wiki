@@ -107,9 +107,14 @@ Supported secret providers are:
 
 - `env`: read from environment variables;
 - `file`: read from local files;
-- `command`: execute a controller-side command and use stdout as the secret value.
+- `command`: execute a controller-side command and use stdout as the secret value;
+- `vault`: read through the HashiCorp Vault CLI;
+- `aws_secrets_manager`: read through the AWS CLI;
+- `azure_key_vault`: read through the Azure CLI;
+- `gcp_secret_manager`: read through the Google Cloud CLI;
+- `onepassword`: read through the 1Password CLI.
 
-The command provider exists for generic integrations such as `pass`, password stores, internal CLIs or custom vault wrappers. It must remain explicit, timeout-bound and maskable in runtime state and output.
+Command and external secret manager providers run on the controller. They stay explicit, timeout-bound and maskable in runtime state and output.
 
 ## Canonical plugin names only
 

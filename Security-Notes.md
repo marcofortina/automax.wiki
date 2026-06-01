@@ -29,17 +29,14 @@ Supported providers:
 
 - environment variables;
 - local files;
-- controller-side commands.
-
-The command provider is intentionally generic. Use it for integrations such as `pass`, internal CLIs, wrapper scripts or local secret brokers. Commands should be deterministic, timeout-bound and avoid printing anything except the secret on stdout.
-
-Native providers remain valid roadmap items when direct integration is worth the extra dependency surface:
-
-- Vault;
+- controller-side commands;
+- HashiCorp Vault;
 - AWS Secrets Manager;
 - Azure Key Vault;
 - GCP Secret Manager;
 - 1Password.
+
+Command and external secret manager providers run on the controller. The vendor CLIs must already be installed and authenticated by the operator or runtime identity. Commands should be deterministic, timeout-bound and avoid printing anything except the secret on stdout.
 
 ## Dynamic inventory
 
@@ -137,7 +134,7 @@ CodeQL runs as part of repository security scanning. It complements tests and li
 - Review database DSN masking in all output modes.
 - Review dynamic inventory command/http error handling with real infrastructure sources.
 - Review `errorPolicy` behavior with real non-zero diagnostic tools such as Oracle RAC prechecks.
-- Review command secret provider behavior with real CLIs such as `pass` or internal wrappers.
+- Review secret provider behavior with real CLIs such as `pass`, `vault`, `aws`, `az`, `gcloud`, `op` or internal wrappers.
 - Review transfer/artifact behavior for sensitive files.
 
 ## Explicit redaction policy

@@ -92,7 +92,7 @@ Database plugins should default to explicit transactional behavior:
 
 ## Security expectations
 
-Credentials should be provided through `env` or `file` secret providers, not hardcoded into job YAML.
+Credentials should be provided through configured secret providers, not hardcoded into job YAML.
 
 Example intent:
 
