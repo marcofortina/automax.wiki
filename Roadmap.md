@@ -97,13 +97,14 @@ Use controlled management for externally maintained plugins:
 - run `automax plugins check` and `automax plugins coverage --plugin-path` in CI;
 - package plugins with `automax plugins package`;
 - verify package manifests and checksums with `automax plugins verify-package`;
+- publish deterministic package indexes with `automax plugins index`;
 - load verified ZIP packages directly with `--plugin-path`;
 - install verified ZIP packages into controlled plugin directories with `automax plugins install`;
 - replace installed packages with `automax plugins update` after verification;
 - remove installed packages and lock entries with `automax plugins uninstall`;
 - use `automax plugins installed` to verify lock-file checksums before loading installed plugin directories.
 
-For shared plugin repositories, publish verified ZIP packages with clear retention and signing policies.
+For shared plugin repositories, publish verified ZIP packages together with `automax-external-plugin-index-v1` JSON indexes and clear retention/signing policies.
 
 ### 5. Approval-gated execution
 

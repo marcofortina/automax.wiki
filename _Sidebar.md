@@ -10,6 +10,7 @@
 - [Run Event Stream](Run-Event-Stream)
 - [Policy/Risk Preflight](Policy-Risk-Preflight)
 - [Approval Gates](Approval-Gates)
+- [External Plugin Index](External-Plugin-Index)
 - [Release Checks](Release-Checks)
 - [Linux Operations](Linux-Operations)
 - [Container and Orchestration](Container-Orchestration)

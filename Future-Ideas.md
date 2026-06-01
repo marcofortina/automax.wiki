@@ -80,10 +80,11 @@ selected artifacts so release claims can be verified outside unit tests.
 
 ## External plugin distribution
 
-The SDK can create, check, package, verify, install and load external plugin
+The SDK can create, check, package, verify, index, install and load external plugin
 packages. ZIP packages include Automax compatibility metadata and per-file
 SHA-256 checksums, verified packages can be passed directly to `--plugin-path`,
-and `automax plugins install` records local package checksums in
+`automax plugins index` writes a deterministic repository index, and
+`automax plugins install` records local package checksums in
 `automax-plugins.lock.json`. Candidate follow-up work should be based on real
 extension repositories:
 
