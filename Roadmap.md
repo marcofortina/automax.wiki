@@ -51,6 +51,7 @@ Automax provides the following core capabilities:
 - CodeQL security scanning workflow.
 - Extended SSH smoke script for real host validation.
 - Runtime evidence suite that runs the SSH smoke and exports Markdown, JSON, ZIP bundle and checksums.
+- Release readiness check for changelog coverage, generated plugin docs, runbook indexes, strict plugin coverage, tests, docs and package smoke.
 
 ## Near-term priorities
 
@@ -100,15 +101,16 @@ Improve day-to-day operator UX based on real runs:
 - continue expanding deterministic manual command renderers plugin-family by plugin-family;
 - add examples for common failure, warning and retry flows.
 
-### 5. Release hygiene
+### 5. Release checks
 
 For each tagged release:
 
-- add `CHANGELOG.md`;
-- define version bump policy;
-- define release checklist;
+- keep `CHANGELOG.md` aligned with the package version;
+- run `scripts/release-check.sh`;
+- keep generated plugin documentation and plugin smoke runbook indexes fresh;
 - keep package smoke validation green for sdist and wheel artifacts;
 - keep `automax plugins coverage --strict` green for builtin and release-loaded plugins;
+- attach runtime evidence from disposable hosts when runtime behavior changed;
 - decide PyPI publishing timing.
 
 ## Ideas under evaluation
@@ -179,8 +181,7 @@ while keeping backend-specific plugin families separate:
 
 Near-term work should focus on evidence and release consistency:
 
-- keep generated plugin documentation and the runbook index synchronized with the runtime registry;
-- keep package smoke validation green for sdist and wheel artifacts;
+- keep `scripts/release-check.sh` green before tagging;
 - collect repeatable runtime evidence packs with `scripts/runtime-evidence.sh` for selected plugin families on disposable hosts;
 - document capability coverage for controller-side and target-side tools.
 

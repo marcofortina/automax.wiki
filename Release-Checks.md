@@ -1,0 +1,26 @@
+# Release Checks
+
+Use the repository release check before creating a tag:
+
+```bash
+scripts/release-check.sh
+```
+
+The command is the single local gate for release readiness. It checks changelog coverage for the package version, generated plugin documentation, plugin smoke runbook indexes, plugin coverage gates, Python compatibility, tests, strict documentation builds and package smoke.
+
+For targeted troubleshooting, the release check can skip the slow gates while keeping metadata and generated-reference checks active:
+
+```bash
+AUTOMAX_RELEASE_CHECK_SKIP_DOCS=1 \
+AUTOMAX_RELEASE_CHECK_SKIP_PACKAGE=1 \
+  scripts/release-check.sh
+```
+
+Keep the release record with:
+
+- the `scripts/release-check.sh` output;
+- package smoke output;
+- runtime evidence from disposable hosts when runtime behavior changed;
+- `automax plugins coverage --strict` output for builtin and release-loaded plugins.
+
+Tag only after the release check is green and `CHANGELOG.md` contains the released version.

@@ -5,6 +5,7 @@
 - [Design Decisions](Design-Decisions)
 - [Development Workflow](Development-Workflow)
 - [Runtime Smoke Tests](Runtime-Smoke-Tests)
+- [Release Checks](Release-Checks)
 - [Linux Operations](Linux-Operations)
 - [Database Smoke Tests](Database-Smoke-Tests)
 - [Security Notes](Security-Notes)
