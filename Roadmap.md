@@ -140,6 +140,10 @@ For each tagged release:
 - attach runtime evidence from disposable hosts when runtime behavior changed;
 - decide PyPI publishing timing.
 
+## v1.0.0 stabilization
+
+The v1.0.0 release is a stabilization tag: no new feature scope, only release gates, evidence, package validation, documentation freeze and version tagging.
+
 ## Ideas under evaluation
 
 These items are valid directions, but they need real workflows before being designed as public interfaces:

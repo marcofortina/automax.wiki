@@ -16,6 +16,7 @@
 - [Release Checks](Release-Checks)
 - [Release Readiness Report](Release-Readiness-Report)
 - [Public Documentation Freeze](Public-Documentation-Freeze)
+- [v1.0.0 Release](V1-Release)
 - [Package Release Smoke](Package-Release-Smoke)
 - [Example Index Checks](Example-Index-Checks)
 - [Capability Requirements](Capability-Requirements)
