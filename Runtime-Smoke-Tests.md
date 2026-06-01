@@ -171,3 +171,7 @@ Use `AUTOMAX_RUNTIME_EVIDENCE_RETAIN` to keep local evidence storage bounded.
 ## Policy/risk preflight
 
 Run `scripts/policy-risk-preflight.sh` before runtime validation packs when changing job YAML, secrets examples or container/orchestration samples.
+
+## Event stream evidence
+
+Runtime evidence bundles include `events/events.jsonl` and `events/events.json`. Use `automax runs events RUN_ID --state-dir .automax/runs` to export the same stream directly for CI summaries, dashboards or audit collectors.

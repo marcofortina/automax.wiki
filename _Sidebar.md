@@ -7,6 +7,7 @@
 - [Runtime Smoke Tests](Runtime-Smoke-Tests)
 - [Runtime Validation Packs](Runtime-Validation-Packs)
 - [Runtime Evidence Index](Runtime-Evidence-Index)
+- [Run Event Stream](Run-Event-Stream)
 - [Policy/Risk Preflight](Policy-Risk-Preflight)
 - [Approval Gates](Approval-Gates)
 - [Release Checks](Release-Checks)

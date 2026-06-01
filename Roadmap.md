@@ -54,6 +54,7 @@ Automax provides the following core capabilities:
 - Extended SSH smoke script for real host validation.
 - Runtime evidence suite that runs the SSH smoke and exports Markdown, JSON, ZIP bundle and checksums.
 - Policy/risk preflight for committed examples and operator YAML review.
+- Append-only JSONL run event stream with `automax runs events`.
 - Approval gates with secret-free JSON approval files for reviewed plans.
 - Runtime validation packs for package-only, Debian-like, Red Hat-like and privileged disposable VM validation.
 - Release readiness check for changelog coverage, generated plugin docs, runbook indexes, strict plugin coverage, tests, docs and package smoke.
