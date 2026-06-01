@@ -115,7 +115,6 @@ If the smoke fails:
 4. retry with `automax resume <run-id> --only-failed` if appropriate;
 5. document the failure in Troubleshooting if it is environment-specific.
 
-
 ## Storage and host prerequisite smoke
 
 Run these only on disposable lab hosts or throw-away block devices:

@@ -4,7 +4,7 @@ This page documents product boundaries and operational constraints.
 
 ## Secret providers
 
-Supported providers are `env`, `file` and `command`. Native providers such as Vault, AWS Secrets Manager, Azure Key Vault, GCP Secret Manager and 1Password are not implemented yet.
+Supported providers are `env`, `file` and `command`. Vault, AWS Secrets Manager, Azure Key Vault, GCP Secret Manager and 1Password are tracked separately as provider integrations.
 
 ## Deploy plugins
 
@@ -27,9 +27,9 @@ Dynamic inventory is supported through `file`, `command` and `http` providers. A
 
 ## Linux operations validation
 
-Linux operations plugins exist for account access, firewall, kernel tuning, mounts, package repositories, SELinux/AppArmor, cron and facts gathering. They still need real-host validation across supported distributions before release claims are made for each operating-system family.
+Linux operations plugins cover account access, firewall, kernel tuning, mounts, package repositories, SELinux/AppArmor, cron and facts gathering. Real-host validation should be collected for each supported operating-system family.
 
-File ACL plugins are not implemented yet and remain future work.
+File ACL plugins are tracked as future Linux-operations coverage.
 
 ## Runtime validation
 

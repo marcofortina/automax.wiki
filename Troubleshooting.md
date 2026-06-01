@@ -123,7 +123,6 @@ Then point the inventory or SSH settings to that file with
 
 This is expected when output contains values known to the secret masking layer. Automax should prefer masking over leaking secrets.
 
-
 ## Network DNS config refuses symlinked resolv.conf
 
 `network.dns.config` intentionally refuses to overwrite a symlinked
@@ -137,7 +136,6 @@ Use `storage.block.partition.scan` after partition changes. The plugin runs `par
 with a `blockdev --rereadpt` fallback and can wait for `udevadm settle`. If the
 kernel still keeps the previous table, check mounted filesystems, holders and
 multipath maps before retrying.
-
 
 ## System operation recovery
 

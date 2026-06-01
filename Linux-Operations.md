@@ -2,10 +2,9 @@
 
 Automax includes Linux operations plugin families for common host administration workflows. The canonical syntax and examples live in GitHub Pages; this wiki page tracks operational scope and validation notes.
 
-
 ## Storage and host operation plugins
 
-Implemented storage and cluster-prerequisite families:
+Storage and cluster-prerequisite families:
 
 - `storage.block.facts`
 - `storage.block.identity`
@@ -75,7 +74,7 @@ Operational notes:
 
 ## Account access
 
-Implemented families:
+Plugin families:
 
 - `identity.user.check`
 - `identity.user.lock`
@@ -94,7 +93,7 @@ Operational notes:
 
 ## Firewall
 
-Implemented families:
+Plugin families:
 
 - `network.firewall.firewalld.port`
 - `network.firewall.firewalld.service`
@@ -111,7 +110,7 @@ Design choice: Automax keeps backend-specific firewall plugins instead of hiding
 
 ## Kernel tuning
 
-Implemented families:
+Plugin families:
 
 - `system.kernel.sysctl.get`
 - `system.kernel.sysctl.set`
@@ -130,7 +129,7 @@ Operational notes:
 
 ## Mounts and fstab
 
-Implemented families:
+Plugin families:
 
 - `storage.mount.add`
 - `storage.mount.remove`
@@ -152,7 +151,7 @@ Operational notes:
 
 ## Package repositories
 
-Implemented families:
+Plugin families:
 
 - `os.package.install` / `os.package.remove` / `os.package.check`
 - `os.package.query` / `os.package.facts` / `os.package.files` / `os.package.owner` / `os.package.verify`
@@ -172,7 +171,7 @@ Operational notes:
 
 ## SELinux and AppArmor
 
-Implemented families:
+Plugin families:
 
 - `security.selinux.mode`
 - `security.selinux.boolean`
@@ -192,7 +191,7 @@ Operational notes:
 
 ## Cron
 
-Implemented families:
+Plugin families:
 
 - `system.cron.entry.add`
 - `system.cron.file`
@@ -205,7 +204,7 @@ Operational notes:
 
 ## Facts gathering
 
-Implemented families:
+Plugin families:
 
 - `os.facts`
 - `os.facts`
@@ -217,7 +216,7 @@ Facts support conditional workflows, reports and diagnostics. Distribution-speci
 
 ## ACLs, attributes and quotas
 
-Implemented families:
+Plugin families:
 
 - `fs.acl.set`
 - `fs.acl.get`
@@ -272,7 +271,7 @@ paths such as `/`, `/etc`, `/usr`, `/var` and `/tmp`.
 
 ## Operation plugins
 
-Implemented families:
+Plugin families:
 
 - `database.sqlite.check`
 - `data.transfer.rsync`

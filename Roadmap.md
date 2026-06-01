@@ -140,7 +140,6 @@ The 0.1.0 product boundary is intentional:
 - no hardcoded job locations inside the source tree;
 - secret providers are limited to `env`, `file` and `command` until native providers are justified by real workflows.
 
-
 ## Enterprise Linux operation plugins
 
 Implemented plugin families cover cross-distro package pinning, platform/backend facts, persistent network backends, backend-aware resolver management, system trust-store CA installation, extended LVM operations, filesystem ACL/attribute/quota management, systemd unit/timer/tmpfiles/sysusers resources, alternatives, auditd, SSH configuration, SELinux port/fcontext rules, kernel boot parameters and structured sudo management.
