@@ -70,3 +70,5 @@ Do not duplicate the full user manual here. If content belongs to stable documen
 The wiki should capture why decisions were made, how runtime validation is performed, what remains planned, and how to troubleshoot real environments.
 
 - Package release smoke validates sdist/wheel artifacts from an installed wheel.
+
+- Example index checks keep runbooks, runtime packs and documentation navigation aligned.

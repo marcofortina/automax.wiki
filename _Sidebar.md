@@ -13,6 +13,7 @@
 - [External Plugin Index](External-Plugin-Index)
 - [Release Checks](Release-Checks)
 - [Package Release Smoke](Package-Release-Smoke)
+- [Example Index Checks](Example-Index-Checks)
 - [Linux Operations](Linux-Operations)
 - [Container and Orchestration](Container-Orchestration)
 - [Database Smoke Tests](Database-Smoke-Tests)
