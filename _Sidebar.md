@@ -11,6 +11,7 @@
 - [Policy/Risk Preflight](Policy-Risk-Preflight)
 - [Approval Gates](Approval-Gates)
 - [External Plugin Index](External-Plugin-Index)
+- [External Plugin Signing Policy](External-Plugin-Signing-Policy)
 - [Release Checks](Release-Checks)
 - [Package Release Smoke](Package-Release-Smoke)
 - [Example Index Checks](Example-Index-Checks)
