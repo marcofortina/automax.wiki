@@ -14,6 +14,12 @@ The runtime evidence suite wraps the SSH smoke and exports portable evidence:
 scripts/runtime-evidence.sh
 ```
 
+Runtime validation packs group release metadata, package smoke, per-plugin check runbooks and SSH evidence collection:
+
+```bash
+scripts/runtime-validation-packs.sh --pack debian-like
+```
+
 ## Required environment
 
 Minimum non-privileged smoke:

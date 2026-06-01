@@ -21,6 +21,7 @@ Keep the release record with:
 - the `scripts/release-check.sh` output;
 - package smoke output;
 - runtime evidence from disposable hosts when runtime behavior changed;
+- runtime validation pack output from `scripts/runtime-validation-packs.sh`;
 - `automax plugins coverage --strict` output for builtin and release-loaded plugins.
 
 Tag only after the release check is green and `CHANGELOG.md` contains the released version.
