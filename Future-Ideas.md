@@ -87,10 +87,23 @@ Automax can export and bundle stored run evidence. Useful next work is not anoth
 - firewall and network checks;
 - storage and filesystem safeguards;
 - database optional-driver smoke;
-- backup and restore lifecycle.
+- backup and restore operations.
 
 Each pack should include the job, inventory shape, command line, run summary and
 selected artifacts so release claims can be verified outside unit tests.
+
+## External plugin distribution
+
+The SDK can create, check, package, verify, install and load external plugin
+packages. ZIP packages include Automax compatibility metadata and per-file
+SHA-256 checksums, verified packages can be passed directly to `--plugin-path`,
+and `automax plugins install` records local package checksums in
+`automax-plugins.lock.json`. Candidate follow-up work should be based on real
+extension repositories:
+
+- optional signed plugin package manifests;
+- published sample plugin collections;
+- CI templates for external plugin projects.
 
 ## Documentation and release consistency
 
@@ -116,7 +129,7 @@ Add this only when a real use case requires it.
 
 The plugin set includes broad operational coverage:
 
-- package lifecycle hardening for install/remove/upgrade;
+- package management hardening for install/remove/upgrade;
 - safe archive extraction and checksum verification;
 - file mutation validation for write/template/line/replace;
 - block-device safety assertions;

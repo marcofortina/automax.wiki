@@ -45,6 +45,7 @@ Automax provides:
 - manual recovery command rendering with `automax commands render`;
 - plugin registry with canonical plugin names;
 - `automax plugins list`, `automax plugins describe`, `automax plugins coverage` and `automax plugins audit`;
+- external plugin SDK commands for creating, checking, packaging, verifying, installing, updating and removing external plugins; verified ZIP packages can be loaded directly or from locked plugin directories through `--plugin-path`;
 - generated plugin reference from metadata;
 - plugin coverage matrix and strict quality gates for metadata, previews and dry-run behavior;
 - GitHub Actions CI and GitHub Pages publishing;

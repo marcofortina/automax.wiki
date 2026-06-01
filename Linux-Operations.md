@@ -68,7 +68,7 @@ Operational notes:
 - treat `plan --diff` as a full job-shape preview: file-backed operations show diffs/plans, while runtime-only or read-only operations show explicit reasons instead of silent gaps;
 - keep backups enabled for partition tables, signatures and managed configuration files unless a disposable lab explicitly says otherwise;
 - use `network.dns.config` carefully because `/etc/resolv.conf` may be a symlink or owned by systemd-resolved, NetworkManager, resolvconf or cloud-init;
-- use `system.host.reboot` / `system.host.poweroff` for confirmed host power actions; use `system.host.check` and `system.host.wait` for SSH-authenticated host reachability before/after external lifecycle events;
+- use `system.host.reboot` / `system.host.poweroff` for confirmed host power actions; use `system.host.check` and `system.host.wait` for SSH-authenticated host reachability before/after external maintenance events;
 - use LVM, network, PKI, package pinning, mount, systemd, sudo, SSH, auditd, SELinux, runtime-check and log/journal plugins before falling back to opaque shell commands;
 - prefer `os.platform.facts` and `network.dns.facts` before persistent cross-distro changes;
 - remember that `notify.mail.send` is controller-side: SMTP credentials and attachments belong to the Automax controller, not to remote targets.
@@ -313,7 +313,7 @@ Operational notes:
 
 ## Backup completeness
 
-Backup completeness separates backup lifecycle operations from generic shell
+Backup completeness separates backup and restore operations from generic shell
 commands. Use `data.backup.manifest.create` after creating artifacts, `data.backup.prune` or
 `data.backup.rotate` for explicit retention, `data.restore.preview` before restore
 and `data.restore.verify` after restore. Destructive retention operations

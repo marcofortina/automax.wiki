@@ -45,6 +45,7 @@ Automax provides the following core capabilities:
 - Structured plugin metadata.
 - Generated plugin reference.
 - Plugin coverage matrix with strict quality gates for metadata, manual preview, diff preview and dry-run behavior.
+- External plugin SDK workflow for skeleton generation, metadata checks, ZIP packaging, package verification, locked install/update/uninstall and direct `--plugin-path` loading.
 - Documentation site built with MkDocs Material.
 - GitHub Actions CI and GitHub Pages workflow.
 - CodeQL security scanning workflow.
@@ -72,7 +73,23 @@ SQLite is mandatory and local. Additional database checks should be optional:
 - MySQL/MariaDB smoke using DSN from environment;
 - Oracle smoke documented as manual/optional because drivers and infrastructure are heavier.
 
-### 3. CLI operator ergonomics
+### 3. External plugin management
+
+Use controlled management for externally maintained plugins:
+
+- create a plugin collection with `automax plugins init`;
+- run `automax plugins check` and `automax plugins coverage --plugin-path` in CI;
+- package plugins with `automax plugins package`;
+- verify package manifests and checksums with `automax plugins verify-package`;
+- load verified ZIP packages directly with `--plugin-path`;
+- install verified ZIP packages into controlled plugin directories with `automax plugins install`;
+- replace installed packages with `automax plugins update` after verification;
+- remove installed packages and lock entries with `automax plugins uninstall`;
+- use `automax plugins installed` to verify lock-file checksums before loading installed plugin directories.
+
+For shared plugin repositories, publish verified ZIP packages with clear retention and signing policies.
+
+### 4. CLI operator ergonomics
 
 Improve day-to-day operator UX based on real runs:
 
@@ -83,7 +100,7 @@ Improve day-to-day operator UX based on real runs:
 - continue expanding deterministic manual command renderers plugin-family by plugin-family;
 - add examples for common failure, warning and retry flows.
 
-### 4. Release hygiene
+### 5. Release hygiene
 
 For each tagged release:
 
@@ -150,14 +167,14 @@ while keeping backend-specific plugin families separate:
 - storage readback: `storage.lvm.facts`, `storage.lvm.*.scan`, `storage.lvm.lv.check`, `storage.mount.facts`, `storage.mount.check`,
   `storage.fstab.validate`, `storage.swap.facts`, `storage.swap.check`, `storage.fs.facts`, `storage.fs.check`,
   `storage.usage.disk.check`, `storage.usage.inode.check`, `storage.quota.get`, `storage.quota.check`, `storage.quota.facts`;
-- host lifecycle: `system.host.reboot`, `system.host.poweroff`, `system.host.check`, `system.host.wait`;
+- host operations: `system.host.reboot`, `system.host.poweroff`, `system.host.check`, `system.host.wait`;
 - SSH operational checks: `security.ssh.fingerprint`, `security.ssh.public_key`,
   `security.ssh.host_keygen`, `security.ssh.authorized_key.check/remove`, `security.sshd.validate`;
 - certificate assertions: `security.pki.cert.fingerprint`, `security.pki.cert.key_match.check`,
   `security.pki.cert.san.check`, `security.pki.cert.subject.check`, `security.pki.cert.issuer.check`,
   `security.pki.trust.install_bundle`;
 - cron readback: `system.cron.entry.list`, `system.cron.entry.remove`, `system.cron.validate`;
-- transfer and firewall lifecycle safeguards for checksums, backups, ordered
+- transfer and firewall safeguards for checksums, backups, ordered
   firewall insertion, persistent nftables files and secret-safe SSH keygen.
 
 Near-term work should focus on evidence and release consistency:
@@ -176,9 +193,9 @@ PAM hardening is covered by explicit service-scoped plugins:
 
 Runtime smoke coverage targets disposable Debian-like and Red Hat-like VMs for package, archive, filesystem, block, AppArmor, auditd, udev, kernel/sysctl, sudo/PAM and firewall flows.
 
-## Backup and restore lifecycle
+## Backup and restore operations
 
-The backup and restore lifecycle provides explicit primitives:
+Backup and restore provides explicit primitives:
 
 - `data.backup.manifest.create` for deterministic backup inventory and optional content checksums;
 - `data.backup.prune` for age/count-based retention with `confirm: true`;
