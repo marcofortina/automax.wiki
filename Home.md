@@ -38,6 +38,7 @@ Automax provides:
 - secret masking in runtime state, command output and artifacts;
 - artifacts captured per run;
 - portable run evidence export and ZIP bundles with `automax runs export` and `automax runs bundle`;
+- runtime evidence collection for real SSH lab hosts through `scripts/runtime-evidence.sh`;
 - masked pre-run operator review packs with `automax review`;
 - job-scoped operator inspection commands: `automax inventory show`, `automax secrets check`, `automax vars render`, `automax plan --check`, `automax plan --diff`;
 - safe SSH host-key collection with `automax ssh known-hosts scan`;

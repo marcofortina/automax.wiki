@@ -132,3 +132,8 @@ The plugin set includes broad operational coverage:
 - backend-specific firewall extras for firewalld, nftables, iptables and UFW.
 
 Dangerous rollback, reset, delete, restore or removal operations require an explicit `confirm: true` field in the job so Automax can run unattended while still forcing risk acceptance into version-controlled job input.
+
+
+## Runtime evidence suite
+
+Runtime evidence collection is available through `scripts/runtime-evidence.sh`. Future work in this area should focus on additional lab profiles and documented evidence expectations for each plugin family, not on replacing the existing evidence export commands.

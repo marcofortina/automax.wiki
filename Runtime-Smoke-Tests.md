@@ -2,10 +2,16 @@
 
 Automax has unit tests, but SSH automation must also be validated against real hosts.
 
-The runtime smoke script is:
+The base runtime smoke script is:
 
 ```bash
 scripts/ssh-smoke.sh
+```
+
+The runtime evidence suite wraps the SSH smoke and exports portable evidence:
+
+```bash
+scripts/runtime-evidence.sh
 ```
 
 ## Required environment
@@ -65,8 +71,18 @@ Only run these on disposable systems or dedicated test VMs.
 ## Expected evidence
 
 Before the smoke run, generate a masked review pack for the selected job and
-inventory. After a successful smoke, export the stored run evidence and keep the
-bundle with the release or validation notes:
+inventory. For the normal SSH smoke evidence workflow, run the suite directly:
+
+```bash
+AUTOMAX_SSH_HOST=192.0.2.10 \
+AUTOMAX_SSH_USER=deploy \
+scripts/runtime-evidence.sh
+```
+
+The suite runs `scripts/ssh-smoke.sh`, exports Markdown and JSON evidence,
+creates an evidence ZIP bundle and writes `SHA256SUMS` under
+`dist/runtime-evidence/`. Operators can still run the individual commands when
+collecting evidence manually:
 
 ```bash
 automax review --job job.yaml --inventory inventory.yaml --output review.md

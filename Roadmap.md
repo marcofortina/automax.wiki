@@ -49,6 +49,7 @@ Automax provides the following core capabilities:
 - GitHub Actions CI and GitHub Pages workflow.
 - CodeQL security scanning workflow.
 - Extended SSH smoke script for real host validation.
+- Runtime evidence suite that runs the SSH smoke and exports Markdown, JSON, ZIP bundle and checksums.
 
 ## Near-term priorities
 
@@ -163,7 +164,7 @@ Near-term work should focus on evidence and release consistency:
 
 - keep generated plugin documentation and the runbook index synchronized with the runtime registry;
 - keep package smoke validation green for sdist and wheel artifacts;
-- collect repeatable runtime evidence packs for selected plugin families on disposable hosts;
+- collect repeatable runtime evidence packs with `scripts/runtime-evidence.sh` for selected plugin families on disposable hosts;
 - document capability coverage for controller-side and target-side tools.
 
 PAM hardening is covered by explicit service-scoped plugins:
