@@ -79,8 +79,7 @@ login-affecting changes.
 
 ## Runtime evidence packs
 
-Useful next work is not another broad plugin namespace, but repeatable evidence
-packs for real hosts. Candidate packs:
+Automax can export and bundle stored run evidence. Useful next work is not another broad plugin namespace, but repeatable evidence packs for real hosts. Candidate packs:
 
 - account access and sudo;
 - package managers;

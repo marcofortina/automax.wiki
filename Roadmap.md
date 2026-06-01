@@ -18,8 +18,8 @@ Automax provides the following core capabilities:
 - Advanced `errorPolicy` handling with warning state for expected failures.
 - SSH and command timeout controls.
 - Secret masking in state, command output and artifacts.
-- Artifact capture and inspection commands.
-- `automax runs show` and operator-oriented run summaries.
+- Artifact capture, inspection and portable run evidence export commands.
+- `automax runs show`, `automax runs export` and `automax runs bundle` for operator-oriented run summaries and portable evidence.
 - Job-scoped preflight inspection: `automax inventory show`, `automax secrets check` and `automax vars render`.
 - Safe SSH known_hosts scanning with explicit fingerprint verification.
 - Job-scoped check and diff previews: `automax plan --check` and `automax plan --diff`, with all selected substeps represented.
