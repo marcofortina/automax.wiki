@@ -157,3 +157,13 @@ On disposable hosts, capture smoke evidence for:
 - `data.backup.prune` and `data.backup.rotate` only with `confirm: true` and throw-away artifacts.
 
 Keep `automax review`, `automax plan --check`, `automax plan --diff`, `automax commands render` and the exported run evidence with the smoke record.
+
+## Evidence index
+
+After collecting runtime evidence, refresh and verify the evidence index:
+
+```bash
+scripts/runtime-evidence-index.sh --verify
+```
+
+Use `AUTOMAX_RUNTIME_EVIDENCE_RETAIN` to keep local evidence storage bounded.

@@ -21,6 +21,7 @@ Keep the release record with:
 - the `scripts/release-check.sh` output;
 - package smoke output;
 - runtime evidence from disposable hosts when runtime behavior changed;
+- `dist/runtime-evidence-index.json` generated with checksum verification;
 - runtime validation pack output from `scripts/runtime-validation-packs.sh`;
 - `automax plugins coverage --strict` output for builtin and release-loaded plugins.
 

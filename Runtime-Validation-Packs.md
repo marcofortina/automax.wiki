@@ -55,3 +55,13 @@ logs/<step>.log
 ```
 
 Unavailable runtime inputs return `skipped rc=77` in the manifest. Failed steps stop the pack unless `--keep-going` is used.
+
+## Index and retention
+
+Runtime validation packs update `dist/runtime-evidence-index.json` automatically after each run. Set `AUTOMAX_RUNTIME_EVIDENCE_RETAIN` to keep only the latest N pack runs per pack and the latest N SSH evidence runs.
+
+```bash
+AUTOMAX_RUNTIME_EVIDENCE_RETAIN=10 scripts/runtime-validation-packs.sh --pack package-only
+```
+
+Use `scripts/runtime-evidence-index.sh --verify` to rebuild the index and validate existing checksums without running a new pack.
