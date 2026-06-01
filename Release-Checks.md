@@ -46,3 +46,5 @@ External database smoke evidence can be attached when database behavior changes.
 Package artifacts are validated with `scripts/package-release-smoke.sh`.
 
 Example indexes are validated with `scripts/check-example-indexes.sh`.
+
+Capability documentation is validated with `scripts/check-capability-docs.sh`.

@@ -72,3 +72,5 @@ The wiki should capture why decisions were made, how runtime validation is perfo
 - Package release smoke validates sdist/wheel artifacts from an installed wheel.
 
 - Example index checks keep runbooks, runtime packs and documentation navigation aligned.
+
+- Capability requirements document target-side and controller-side tool expectations.
